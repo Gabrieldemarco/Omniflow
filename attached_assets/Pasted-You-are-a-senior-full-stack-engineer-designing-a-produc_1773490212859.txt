@@ -1,0 +1,131 @@
+You are a senior full-stack engineer designing a production-grade authentication system for a SaaS application.
+
+Implement a complete authentication platform with the following methods and security features:
+
+AUTHENTICATION METHODS
+
+1) Email + Password
+- Standard registration and login
+- Secure hashing (Argon2 or bcrypt)
+
+2) Google OAuth Login
+
+3) Facebook OAuth Login
+
+4) WhatsApp Business Login (OTP-based)
+- Use WhatsApp Business API to send a one-time verification code
+- User enters phone number
+- System sends OTP via WhatsApp message
+- User submits code to authenticate
+- Support both login and registration
+- Link phone number to user account
+- Prevent reuse of codes
+- Codes expire within a short time window
+
+5) Magic Link Login (Passwordless)
+- User enters email
+- Send single-use login link via email
+- Token must be cryptographically secure
+- Short expiration time
+- One-time use only
+- Automatically log in user when link is opened
+- Invalidate after use or expiration
+
+POST-SOCIAL / PHONE / MAGIC LOGIN ONBOARDING
+
+If the account is new or profile is incomplete:
+
+Redirect to required onboarding form collecting:
+
+- Full name
+- Age or birth date
+- Company name
+- Phone number (if not provided)
+- Business information fields
+
+User MUST complete this before accessing the app.
+
+Set:
+profile_completed = true
+
+Skip on future logins.
+
+ACCOUNT LINKING
+
+If the same email or phone already exists:
+
+- Link authentication providers
+- Do not create duplicate users
+- Preserve existing profile data
+
+PASSWORD RECOVERY (FOR EMAIL/PASSWORD USERS)
+
+Implement a secure reset flow:
+
+- Request reset by email
+- Generate single-use time-limited token
+- Send reset link via email
+- Validate token
+- Allow new password creation
+- Invalidate token after use
+- Prevent account enumeration
+
+WHATSAPP VERIFICATION & RECOVERY
+
+Allow password reset or login verification via WhatsApp OTP as an alternative to email.
+
+ANTI-FRAUD & SECURITY SYSTEM
+
+Implement protections against abuse:
+
+- Rate limiting on auth endpoints
+- IP-based throttling
+- Device fingerprinting (if possible)
+- Suspicious login detection
+- Brute-force protection
+- Temporary lock after multiple failures
+- Optional CAPTCHA after repeated attempts
+
+VERIFICATION FEATURES
+
+- Email verification on signup
+- Phone verification via OTP
+- Flag unverified accounts
+- Optional two-factor authentication readiness
+
+USER MODEL
+
+User entity should support multiple auth methods:
+
+- id
+- email
+- password_hash (nullable)
+- phone_number
+- auth_providers (array: local/google/facebook/whatsapp/magic)
+- provider_ids
+- full_name
+- birth_date or age
+- company_name
+- profile_completed (boolean)
+- email_verified (boolean)
+- phone_verified (boolean)
+- created_at
+- updated_at
+- last_login_at
+
+DELIVERABLES
+
+Provide:
+
+1. Backend API design
+2. Database schema
+3. OAuth setup steps
+4. WhatsApp Business integration approach
+5. Magic link implementation details
+6. Anti-fraud mechanisms
+7. Security best practices
+8. Frontend flow description
+9. Edge cases handling
+10. Production deployment considerations
+
+Use scalable, clean, production-ready architecture.

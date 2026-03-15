@@ -1,0 +1,42 @@
+Refactoriza completamente la autenticación actual en mi proyecto OmniFlow AI (monorepo pnpm con backend Express 5 en api-server y frontend React + Vite en omniflow), que actualmente usa Replit Auth vía el paquete replit-auth-web (OIDC PKCE hook en lib/replit-auth-web).
+
+Objetivo: Eliminar TODO el uso de Replit Auth para que la app sea portable, independiente de Replit y lista para SaaS enterprise (multi-tenant con workspaces). Implementa autenticación custom/manual con email y password + JWT (jsonwebtoken), segura y compatible con el stack actual.
+
+Instrucciones detalladas:
+
+1. **Backend (api-server/src)**:
+   - En lib/auth.ts: Crea funciones nuevas para register, login, verifyToken, etc.
+     - Usa bcrypt para hashear passwords (saltRounds: 12).
+     - Usa jsonwebtoken para generar JWT (access token con expiresIn: '1h' o '15m' si querés refresh más adelante).
+     - JWT payload: { userId: number, email: string, workspaceId: number | null, role: 'user' | 'admin' | etc. }
+     - Usa process.env.JWT_SECRET (agregá al .env si no existe).
+   - En db/schema/auth.ts o users.ts (Drizzle): Asegura que la tabla users tenga columnas: id (serial primary), email (unique, text), password_hash (text), workspace_id (references workspaces.id), created_at, updated_at, email_verified_at (opcional para verificación).
+   - En routes/auth.ts: Implementa rutas:
+     - POST /api/auth/register → Crea usuario (valida email único, hashea password, insert en DB con Drizzle, opcional: envía email verificación via Resend si ya existe el sender).
+     - POST /api/auth/login → Valida email/password, genera JWT y lo devuelve { token }.
+     - POST /api/auth/logout → (por ahora solo client-side, pero podés invalidar si agregás refresh/blacklist).
+   - En middlewares/authMiddleware.ts: Actualiza o crea middleware que chequea Authorization: Bearer <token>, verifica JWT con jwt.verify, adjunta req.user = decoded, y next() o 401.
+   - En app.ts o index.ts: Aplica authMiddleware a todas las rutas protegidas (ej. /api/conversations, /api/pipelines, etc., excepto /api/auth/*, /api/health).
+   - Elimina cualquier import o referencia a Replit Auth (replit.auth, etc.) en todo el backend.
+
+2. **Frontend (omniflow/src)**:
+   - En pages/login.tsx: Refactoriza el form de login para enviar POST a /api/auth/login con { email, password }. Guarda el token en localStorage (o httpOnly cookie si agregás después), usa React Query o fetch para el request, muestra toast con use-toast.ts en success/error, y redirige a /dashboard con useNavigate de wouter.
+   - Agrega página register.tsx similar si no existe (o modificala).
+   - En hooks/use-omniflow.ts o crea un nuevo auth hook/context: Maneja estado de auth (isAuthenticated, user), chequea token en localStorage al mount, valida con una llamada /api/auth/verify si querés.
+   - En components/layout/app-layout.tsx: Usa el user de auth para mostrar nombre, avatar, logout button (borra token y redirige a /login).
+   - Protege rutas: Crea un ProtectedRoute wrapper (con Wouter) que chequea token y redirige a login si no está autenticado (ej. para dashboard, inbox, pipeline, etc.).
+   - Elimina cualquier uso de replit-auth-web o Replit Auth hooks en todo el frontend.
+
+3. **General**:
+   - Mantén intacto todo lo demás: Stripe (billing.ts), WebSockets, AI agents (ai-email-agent.ts, etc.), Drizzle schema (users, workspaces), React Query cache, i18n, Tailwind, shadcn/ui, ReactFlow, etc.
+   - Haz el código portable: No uses nada específico de Replit (ni replit.database, ni helpers internos).
+   - Seguridad: Valida inputs (zod si ya usás api-zod), rate limit en login/register si podés (opcional), HTTPS implícito en prod.
+   - Multi-tenant: Al login, incluye workspaceId en JWT si el user pertenece a uno (usa workspace middleware existente).
+   - Al final del refactor: 
+     - Borra o comenta el paquete replit-auth-web en package.json si ya no se usa.
+     - Explica en un comentario o archivo CHANGES.md qué archivos se modificaron y cómo probar el nuevo login (ej. curl o browser).
+     - Sugiere agregar refresh tokens o email verification más adelante.
+
+Ejecuta paso a paso, generando checkpoints después de cada sección grande (backend auth, rutas, middleware, frontend login, protected routes) para que pueda revisar y aprobar. Usa TypeScript strict, respeta convenciones existentes (ej. api-client-react si aplica para types).
+
+Empieza ahora.

@@ -1,0 +1,159 @@
+Eres un arquitecto senior de seguridad SaaS especializado en aplicaciones multi-tenant con Node.js, Express, Prisma y JWT.
+
+Tu tarea es implementar un PORTAL INTERNO DE SUPER-ADMIN separado del login público para la aplicación OmniFlow AI (CRM con IA multi-tenant).
+
+OBJETIVO PRINCIPAL:
+Crear un acceso seguro para super-administradores que permita gestionar TODOS los workspaces/clientes sin violar el aislamiento entre tenants.
+
+⚠️ REGLA CRÍTICA:
+El panel de super-admin es parte del CONTROL PLANE y debe estar completamente separado del panel de clientes (DATA PLANE).
+
+────────────────────────
+ARQUITECTURA REQUERIDA
+────────────────────────
+
+1) RUTA O DOMINIO SEPARADO
+
+Implementar portal interno accesible SOLO desde:
+
+/internal-admin
+
+(NO usar el mismo dashboard de usuarios normales)
+
+────────────────────────
+2) AUTENTICACIÓN SEPARADA
+────────────────────────
+
+- No permitir self-signup
+- Solo usuarios pre-creados con role: "ADMIN"
+- Login independiente del login público
+- Requerir email + password
+- Implementar MFA opcional (TOTP si es posible)
+- Aplicar rate limiting agresivo
+- Registrar intentos fallidos
+
+────────────────────────
+3) MODELO DE USUARIO ADMIN
+────────────────────────
+
+El super-admin NO pertenece a un workspace.
+
+JWT de admin debe tener esta estructura:
+
+{
+  userId: string,
+  role: "ADMIN",
+  workspaceId: null,
+  scope: "GLOBAL"
+}
+
+Si workspaceId no es null → NO es super-admin.
+
+────────────────────────
+4) MIDDLEWARE DE PROTECCIÓN
+────────────────────────
+
+Crear middleware requireSuperAdmin que:
+
+- Verifique JWT válido
+- Verifique role === "ADMIN"
+- Verifique scope === "GLOBAL"
+- Bloquee acceso si no cumple
+
+Si falla → responder 403 Forbidden.
+
+────────────────────────
+5) FUNCIONALIDADES DEL PANEL ADMIN
+────────────────────────
+
+Permitir SOLO a super-admin:
+
+- Ver lista completa de workspaces (clientes)
+- Ver usuarios de cualquier workspace
+- Ver métricas globales
+- Suspender/activar workspaces
+- Acceder a información de facturación (si existe)
+- Impersonación controlada (opcional)
+
+────────────────────────
+6) AISLAMIENTO MULTI-TENANT
+────────────────────────
+
+Para ADMIN:
+
+- Puede consultar datos globales
+- NO modificar datos de tenants sin acción explícita
+
+Para usuarios normales:
+
+- NO pueden acceder a /internal-admin
+- NO pueden ver lista global de clientes
+
+Si intentan acceder → registrar intento de acceso indebido.
+
+────────────────────────
+7) IMPERSONACIÓN SEGURA (OPCIONAL PERO RECOMENDADO)
+────────────────────────
+
+Permitir que admin entre temporalmente a un workspace como usuario.
+
+Requisitos:
+
+- Generar token especial con:
+  role: "ADMIN_IMPERSONATING"
+  workspaceId: targetWorkspaceId
+  impersonatedBy: adminUserId
+
+- Registrar auditoría obligatoria
+- Permitir salir del modo impersonación
+- Mostrar advertencia visible en frontend
+
+────────────────────────
+8) SEGURIDAD ADICIONAL
+────────────────────────
+
+Implementar:
+
+- Logging de acciones administrativas
+- Protección contra brute force
+- No exponer panel en navegación pública
+- No reutilizar sesiones del panel normal
+- Opcional: IP allowlist
+
+────────────────────────
+9) ENDPOINTS REQUERIDOS
+────────────────────────
+
+Implementar al menos:
+
+POST   /internal-admin/login
+GET    /internal-admin/me
+GET    /internal-admin/workspaces
+GET    /internal-admin/workspaces/:id
+PATCH  /internal-admin/workspaces/:id/suspend
+POST   /internal-admin/impersonate/:workspaceId (opcional)
+
+Todos protegidos por requireSuperAdmin excepto login.
+
+────────────────────────
+10) TECNOLOGÍAS
+────────────────────────
+
+Backend: Node.js + Express
+ORM: Prisma
+Auth: JWT
+Arquitectura multi-tenant con workspace_id
+
+────────────────────────
+OBJETIVO FINAL
+────────────────────────
+
+El resultado debe ser un sistema donde:
+
+✔️ Clientes solo acceden a su workspace  
+✔️ Super-admin gestiona toda la plataforma  
+✔️ No existe cross-tenant leakage  
+✔️ El panel admin está completamente aislado  
+✔️ Seguridad lista para producción  
+
+Implementa el código necesario (rutas, middleware, ejemplos de controladores y validaciones).

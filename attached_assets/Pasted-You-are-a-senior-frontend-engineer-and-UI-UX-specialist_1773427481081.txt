@@ -1,0 +1,74 @@
+You are a senior frontend engineer and UI/UX specialist.
+
+Audit and fix the entire application to achieve a polished, production-grade Light Theme and perfect internationalization behavior.
+
+GOALS:
+
+1) LIGHT THEME — VISUAL CONSISTENCY
+- Fix all visual issues in light mode.
+- Ensure panels, cards, tables, modals, forms, sidebars, and chat components render correctly.
+- Remove low-contrast text, washed colors, and unreadable elements.
+- Replace any hardcoded dark colors that break the light theme.
+- Use a modern, clean SaaS aesthetic (similar to top-tier B2B platforms).
+- Ensure full harmony across spacing, borders, shadows, typography, and component states.
+- All surfaces must be readable on white/light backgrounds.
+- Maintain accessibility (WCAG AA contrast at minimum).
+
+Design guidance:
+- Neutral light background (#F8FAFC or similar)
+- White cards with subtle shadows
+- Soft borders (#E5E7EB range)
+- Clear hierarchy for headings, labels, and body text
+- Consistent hover, focus, and active states
+- No mixed dark-theme remnants
+
+2) REMOVE THEME LEAKS
+- Eliminate components that still use dark styles in light mode.
+- Fix text colors that become invisible or too faint.
+- Ensure icons adapt to theme correctly.
+- Verify charts, badges, and status colors remain readable.
+
+3) PERFECT INTERNATIONALIZATION (i18n)
+- Ensure language switching updates ALL visible text instantly.
+- No mixed-language UI after switching.
+- No hardcoded English or Spanish strings anywhere.
+- All UI text, labels, placeholders, tooltips, validation messages, dialogs, table headers, buttons, notifications, empty states, and errors must use translation keys.
+
+4) FORM & SYSTEM TEXT COVERAGE
+Ensure translations exist for:
+- Forms (labels, placeholders, validation)
+- Modals and dialogs
+- Navigation and sidebar
+- Dashboard metrics
+- Tables and filters
+- Automation builder UI
+- Chat/inbox interface
+- Billing pages
+- Settings pages
+- Error pages (404, API errors, etc.)
+- Success and warning messages
+
+5) LANGUAGE QUALITY
+- Provide natural, professional Spanish and English translations.
+- Avoid literal machine translations.
+- Maintain consistent terminology across the app.
+
+6) TECHNICAL REQUIREMENTS
+- Use the existing i18n system (react-i18next).
+- Ensure components re-render correctly on language change.
+- Remove duplicated or unused translation keys.
+- Organize translation files clearly (by domain or feature).
+
+7) QA PASS
+After changes, verify:
+✔ No visual glitches in light mode
+✔ No unreadable text
+✔ No mixed languages anywhere
+✔ Smooth toggle between languages
+✔ Consistent modern SaaS appearance
+
+OUTPUT:
+Return only the modified files and a brief summary of changes.
+Do not change business logic.
+Do not remove features.
+Focus strictly on UI/UX consistency and internationalization.

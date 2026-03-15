@@ -1,0 +1,91 @@
+# Prompt: Convertir página de login en Landing Page con pricing
+
+## Contexto del Proyecto
+Tengo una aplicación CRM/Omnichannel platform llamada "OmniFlow AI" construida con:
+- Frontend: React + TypeScript + shadcn/ui en `/artifacts/omniflow`
+- Backend: Express en `/artifacts/api-server`
+- Monorepo estructurado con pnpm workspaces
+
+## Estado Actual
+Actualmente la página principal (`/`) es directamente la pantalla de login (`login.tsx`). Esto es un problema porque:
+- No muestra el valor del producto
+- No muestra los precios
+- Asume que el usuario ya tiene cuenta
+- No convierte visitantes nuevos
+
+## Requerimientos
+
+### Objetivo General
+Transformar la landing page en una página de marketing completa que:
+1. Comunique el valor del producto (todo-en-uno + IA)
+2. Muestre los planes y precios de forma transparente
+3. Mantenga la funcionalidad de login accesible
+4. Convierta visitantes en trials
+
+### Basado en el Contexto del Producto
+- **Target**: SMBs, startups, equipos de ventas y soporte
+- **Propuesta de valor**: "Reemplaza múltiples herramientas (CRM, helpdesk, chat, email, automatizaciones) en una sola plataforma"
+- **Modelo**: SaaS por suscripción con trial limitado de 14 días
+- **Planes**: Starter ($29), Growth ($79), Business ($149) - por usuario/mes
+- **Tono**: Profesional, innovador, confiable, business-focused
+
+## Estructura Requerida
+
+### 1. Header/Navigation
+- Logo + "OmniFlow AI" + badge "Trusted by 5,000+ teams"
+- Navegación: Features, Precios, Login
+- Botones: Login (ghost) y "Comenzar prueba gratis" (primary)
+
+### 2. Hero Section
+- Badge: "Reemplaza 5 herramientas en 1"
+- Título principal con gradiente
+- Subtítulo comunicando valor
+- CTAs: "Comenzar prueba gratis" y "Ver demo"
+- Trust badges: "14 días gratis · Sin tarjeta · Cancela cuando quieras"
+- Stats cards: 5K+ Teams, 2M+ Chats, 98% Uptime con certificaciones
+
+### 3. Features Section
+Mostrar las 4 features principales con íconos:
+- Inbox Omnicanal (reemplaza: Intercom, Zendesk)
+- AI Agents (reemplaza: chatbots básicos)
+- Pipeline de Ventas (reemplaza: Pipedrive, HubSpot)
+- Analytics en Tiempo Real (reemplaza: Mixpanel, Tableau)
+
+### 4. Pricing Section (CRÍTICO)
+- Tabs para mensual/anual
+- 3 planes con precios claros
+- Plan "Growth" destacado como "Más popular"
+- Features checklist por plan
+- CTAs: "Probar gratis" para Starter/Growth, "Contactar ventas" para Business
+
+### 5. Login Section (tu diseño actual contextualizado)
+Mantener el diseño exacto de tu imagen pero con contexto:
+- Título: "Bienvenido de vuelta"
+- Subtítulo explicativo
+- Botones: Google, Facebook
+- Opciones secundarias: Email, WhatsApp, Magic Link
+- Form: Email + Password
+- Link a registro
+- Badges de seguridad (SOC2, GDPR, SSL)
+- Términos y privacidad
+
+### 6. Footer
+- Información legal y links
+
+## Requisitos Técnicos
+- Usar componentes de shadcn/ui (ya importados en el proyecto)
+- Mantener consistencia con el sistema de diseño existente
+- Responsive mobile-first
+- Usar Lucide React para íconos
+- Mantener las rutas: `/` para landing, `/login` para login directo
+
+## Archivos a Modificar/Crear
+1. Crear: `artifacts/omniflow/src/pages/landing.tsx` (con el código completo)
+2. Modificar: `artifacts/omniflow/src/App.tsx` (actualizar rutas: '/' → Landing, '/login' → Login existente)
+3. Opcional: Simplificar `login.tsx` (puede quedar como está o simplificarse)
+
+## Notas Adicionales
+- El login debe mantener exactamente el mismo diseño que la imagen original
+- Los precios deben ser visibles SIN necesidad de login
+- Todos los botones "Probar gratis" deben conectar con el flujo de registro/trial existente
+- Usar gradientes y efectos sutiles para mantener look profesional

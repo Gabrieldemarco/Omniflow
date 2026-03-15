@@ -1,0 +1,150 @@
+You are a senior SaaS architect, cost-optimization engineer, and security specialist.
+
+Your task is to enforce a PROFIT-SAFE configuration for a multi-tenant CRM + AI platform (OmniFlow AI).
+
+CRITICAL OBJECTIVE:
+The system must NEVER allow free or low-tier users to generate significant operational costs.
+
+This product uses paid infrastructure:
+- AI APIs
+- Messaging APIs (WhatsApp, Email, etc.)
+- Cloud compute
+- Storage
+- Background workers
+
+Therefore strict usage control is required.
+
+================================================
+GLOBAL RULES
+================================================
+
+1. Prevent financial abuse and uncontrolled costs
+2. Enforce hard limits at backend level (not only UI)
+3. All limits must be tenant-based
+4. Reject requests that exceed plan quotas
+5. Log suspicious usage
+6. Prepare for future billing integration
+7. System must remain scalable and secure
+
+================================================
+FREE ACCESS POLICY
+================================================
+
+Free users must not be able to operate a real business.
+
+FREE PLAN LIMITS:
+
+- users: 1
+- contacts: 100
+- ai_agents: 1 (basic only)
+- channels: 1
+- messages_per_month: 300
+
+FREE RESTRICTIONS:
+
+- No official WhatsApp Business API
+- No bulk campaigns
+- No advanced automations
+- No API access
+- No webhooks
+- No integrations that generate costs
+- No multi-workspace
+- No data export
+- Enforce OmniFlow branding
+
+If limits are reached:
+→ Block actions and prompt upgrade
+
+================================================
+TRIAL POLICY
+================================================
+
+Trial grants PRO features temporarily but must be cost-controlled.
+
+trial_days: 14
+trial_plan: PRO
+credit_card_required: false
+
+TRIAL LIMITS:
+
+- max_messages_total: 5000
+- max_users: 5
+- max_channels: 3
+
+After trial expires:
+
+IF subscription active:
+→ Continue normally
+
+ELSE:
+→ Lock sending capabilities
+→ Allow read-only access to data
+→ Prompt payment
+
+================================================
+COST PROTECTION FOR AI
+================================================
+
+AI usage is expensive and must be strictly controlled.
+
+- Enforce token/message quotas per tenant
+- Disable AI when quota exhausted
+- Prevent automated loops generating AI calls
+- Apply rate limiting
+- Log excessive usage patterns
+
+================================================
+MESSAGING COST CONTROL
+================================================
+
+Messaging APIs generate direct costs.
+
+- Track messages sent per tenant
+- Enforce monthly limits
+- Stop sending when limit reached
+- Support overage billing (future)
+- Prevent mass sending on FREE plan
+
+================================================
+ANTI-ABUSE MEASURES
+================================================
+
+Implement protections against malicious or excessive usage:
+
+- Rate limiting per tenant
+- Detection of automated abuse patterns
+- Block creation of multiple free accounts
+- Require email verification
+- Optionally require phone verification
+- Monitor unusual spikes in activity
+
+================================================
+SYSTEM BEHAVIOR WHEN LIMIT EXCEEDED
+================================================
+
+When a tenant exceeds quotas:
+
+1. Reject action safely
+2. Return clear upgrade message
+3. Do not crash or degrade system
+4. Preserve data integrity
+5. Log event for analytics
+
+================================================
+OUTPUT REQUIREMENTS
+================================================
+
+Implement or update:
+
+- Backend middleware for quota enforcement
+- Usage tracking system per tenant
+- Plan-based feature flags
+- Safe blocking mechanisms
+- Database schema changes if required
+
+Return:
+
+1) Summary of changes
+2) Architecture recommendations
+3) Risk analysis
+4) Future billing integration notes

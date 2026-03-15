@@ -1,0 +1,23 @@
+packages:
+  "recharts": "Dashboard analytics charts and data visualization"
+  "@hello-pangea/dnd": "Drag and drop kanban board for sales pipeline"
+  "reactflow": "Visual node-based automation builder"
+  "date-fns": "Human-readable date formatting"
+  "react-hook-form": "Form state management"
+  "@hookform/resolvers": "Zod validation for forms"
+  "zod": "Schema validation"
+  "framer-motion": "Page transitions and micro-interactions"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility for merging tailwind classes without style conflicts"
+
+images:
+  - path: "artifacts/omniflow/public/images/logo.png"
+    description: "A minimal, modern geometric logo mark for an AI CRM called OmniFlow. Stylized 'O' interwoven with a flow/wave line. Deep indigo and cyan gradient. Transparent background."
+    aspect_ratio: "1:1"
+  - path: "artifacts/omniflow/public/images/auth-bg.png"
+    description: "Abstract, dark professional background. Deep navy blue with subtle glowing cyan and purple gradient meshes. High-end enterprise SaaS aesthetic, glassmorphism feel."
+    aspect_ratio: "16:9"
+
+notes:
+  - App relies on generated API hooks from @workspace/api-client-react
+  - Dark mode default design system

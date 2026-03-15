@@ -1,0 +1,2073 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: OmniFlow AI CRM Platform API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: contacts
+    description: Contact management
+  - name: leads
+    description: Lead management
+  - name: deals
+    description: Deal pipeline management
+  - name: pipelines
+    description: Pipeline management
+  - name: conversations
+    description: Omnichannel conversations
+  - name: messages
+    description: Messages
+  - name: campaigns
+    description: Marketing campaigns
+  - name: automations
+    description: Workflow automations
+  - name: ai-agents
+    description: AI agent management
+  - name: analytics
+    description: Analytics and reporting
+  - name: knowledge
+    description: AI knowledge base
+  - name: organizations
+    description: Organization settings
+  - name: users
+    description: User management
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  # Contacts
+  /contacts:
+    get:
+      operationId: listContacts
+      tags: [contacts]
+      summary: List all contacts
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: List of contacts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactListResponse"
+    post:
+      operationId: createContact
+      tags: [contacts]
+      summary: Create a contact
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateContactRequest"
+      responses:
+        "201":
+          description: Contact created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contact"
+
+  /contacts/{id}:
+    get:
+      operationId: getContact
+      tags: [contacts]
+      summary: Get a contact
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Contact details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contact"
+    put:
+      operationId: updateContact
+      tags: [contacts]
+      summary: Update a contact
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateContactRequest"
+      responses:
+        "200":
+          description: Contact updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contact"
+    delete:
+      operationId: deleteContact
+      tags: [contacts]
+      summary: Delete a contact
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Contact deleted
+
+  # Leads
+  /leads:
+    get:
+      operationId: listLeads
+      tags: [leads]
+      summary: List leads
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: List of leads
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadListResponse"
+    post:
+      operationId: createLead
+      tags: [leads]
+      summary: Create a lead
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLeadRequest"
+      responses:
+        "201":
+          description: Lead created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lead"
+
+  /leads/{id}:
+    get:
+      operationId: getLead
+      tags: [leads]
+      summary: Get a lead
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Lead details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lead"
+    put:
+      operationId: updateLead
+      tags: [leads]
+      summary: Update a lead
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateLeadRequest"
+      responses:
+        "200":
+          description: Lead updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lead"
+
+  # Deals / Pipeline
+  /deals:
+    get:
+      operationId: listDeals
+      tags: [deals]
+      summary: List deals
+      parameters:
+        - name: pipelineId
+          in: query
+          schema:
+            type: integer
+        - name: stage
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+      responses:
+        "200":
+          description: List of deals
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DealListResponse"
+    post:
+      operationId: createDeal
+      tags: [deals]
+      summary: Create a deal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDealRequest"
+      responses:
+        "201":
+          description: Deal created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Deal"
+
+  /deals/{id}:
+    get:
+      operationId: getDeal
+      tags: [deals]
+      summary: Get a deal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deal details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Deal"
+    put:
+      operationId: updateDeal
+      tags: [deals]
+      summary: Update a deal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateDealRequest"
+      responses:
+        "200":
+          description: Deal updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Deal"
+    delete:
+      operationId: deleteDeal
+      tags: [deals]
+      summary: Delete a deal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deal deleted
+
+  # Pipelines
+  /pipelines:
+    get:
+      operationId: listPipelines
+      tags: [pipelines]
+      summary: List pipelines
+      responses:
+        "200":
+          description: List of pipelines
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PipelineListResponse"
+    post:
+      operationId: createPipeline
+      tags: [pipelines]
+      summary: Create a pipeline
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePipelineRequest"
+      responses:
+        "201":
+          description: Pipeline created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Pipeline"
+
+  # Conversations
+  /conversations:
+    get:
+      operationId: listConversations
+      tags: [conversations]
+      summary: List conversations
+      parameters:
+        - name: channel
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: List of conversations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConversationListResponse"
+    post:
+      operationId: createConversation
+      tags: [conversations]
+      summary: Create a conversation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateConversationRequest"
+      responses:
+        "201":
+          description: Conversation created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Conversation"
+
+  /conversations/{id}:
+    get:
+      operationId: getConversation
+      tags: [conversations]
+      summary: Get a conversation with messages
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Conversation with messages
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConversationWithMessages"
+    put:
+      operationId: updateConversation
+      tags: [conversations]
+      summary: Update conversation status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateConversationRequest"
+      responses:
+        "200":
+          description: Conversation updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Conversation"
+
+  /conversations/{id}/messages:
+    post:
+      operationId: sendMessage
+      tags: [messages]
+      summary: Send a message in a conversation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SendMessageRequest"
+      responses:
+        "201":
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Message"
+
+  /conversations/{id}/ai-reply:
+    post:
+      operationId: generateAiReply
+      tags: [conversations]
+      summary: Generate AI suggested reply
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: AI reply generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiReplyResponse"
+
+  # Campaigns
+  /campaigns:
+    get:
+      operationId: listCampaigns
+      tags: [campaigns]
+      summary: List campaigns
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: List of campaigns
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CampaignListResponse"
+    post:
+      operationId: createCampaign
+      tags: [campaigns]
+      summary: Create a campaign
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCampaignRequest"
+      responses:
+        "201":
+          description: Campaign created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Campaign"
+
+  /campaigns/{id}:
+    get:
+      operationId: getCampaign
+      tags: [campaigns]
+      summary: Get a campaign
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Campaign details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Campaign"
+    put:
+      operationId: updateCampaign
+      tags: [campaigns]
+      summary: Update a campaign
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateCampaignRequest"
+      responses:
+        "200":
+          description: Campaign updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Campaign"
+    delete:
+      operationId: deleteCampaign
+      tags: [campaigns]
+      summary: Delete a campaign
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Campaign deleted
+
+  /campaigns/{id}/send:
+    post:
+      operationId: sendCampaign
+      tags: [campaigns]
+      summary: Send/launch a campaign
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Campaign sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Campaign"
+
+  # Automations
+  /automations:
+    get:
+      operationId: listAutomations
+      tags: [automations]
+      summary: List automations
+      responses:
+        "200":
+          description: List of automations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AutomationListResponse"
+    post:
+      operationId: createAutomation
+      tags: [automations]
+      summary: Create an automation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAutomationRequest"
+      responses:
+        "201":
+          description: Automation created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Automation"
+
+  /automations/{id}:
+    get:
+      operationId: getAutomation
+      tags: [automations]
+      summary: Get an automation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Automation details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Automation"
+    put:
+      operationId: updateAutomation
+      tags: [automations]
+      summary: Update an automation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAutomationRequest"
+      responses:
+        "200":
+          description: Automation updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Automation"
+    delete:
+      operationId: deleteAutomation
+      tags: [automations]
+      summary: Delete an automation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Automation deleted
+
+  /automations/{id}/toggle:
+    post:
+      operationId: toggleAutomation
+      tags: [automations]
+      summary: Enable or disable an automation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Automation toggled
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Automation"
+
+  # AI Agents
+  /ai-agents:
+    get:
+      operationId: listAiAgents
+      tags: [ai-agents]
+      summary: List AI agents
+      responses:
+        "200":
+          description: List of AI agents
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiAgentListResponse"
+    post:
+      operationId: createAiAgent
+      tags: [ai-agents]
+      summary: Create an AI agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAiAgentRequest"
+      responses:
+        "201":
+          description: AI agent created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiAgent"
+
+  /ai-agents/{id}:
+    get:
+      operationId: getAiAgent
+      tags: [ai-agents]
+      summary: Get an AI agent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: AI agent details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiAgent"
+    put:
+      operationId: updateAiAgent
+      tags: [ai-agents]
+      summary: Update an AI agent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAiAgentRequest"
+      responses:
+        "200":
+          description: AI agent updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiAgent"
+
+  # Analytics
+  /analytics/dashboard:
+    get:
+      operationId: getDashboardAnalytics
+      tags: [analytics]
+      summary: Get dashboard analytics
+      parameters:
+        - name: period
+          in: query
+          schema:
+            type: string
+            enum: [today, week, month, quarter, year]
+            default: month
+      responses:
+        "200":
+          description: Dashboard analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardAnalytics"
+
+  /analytics/pipeline:
+    get:
+      operationId: getPipelineAnalytics
+      tags: [analytics]
+      summary: Get pipeline funnel analytics
+      parameters:
+        - name: pipelineId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Pipeline analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PipelineAnalytics"
+
+  /analytics/conversations:
+    get:
+      operationId: getConversationAnalytics
+      tags: [analytics]
+      summary: Get conversation analytics
+      parameters:
+        - name: period
+          in: query
+          schema:
+            type: string
+            default: month
+      responses:
+        "200":
+          description: Conversation analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConversationAnalytics"
+
+  # Knowledge Base
+  /knowledge:
+    get:
+      operationId: listKnowledgeEntries
+      tags: [knowledge]
+      summary: List knowledge base entries
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: List of knowledge entries
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KnowledgeListResponse"
+    post:
+      operationId: createKnowledgeEntry
+      tags: [knowledge]
+      summary: Create knowledge base entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateKnowledgeRequest"
+      responses:
+        "201":
+          description: Knowledge entry created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KnowledgeEntry"
+
+  /knowledge/{id}:
+    delete:
+      operationId: deleteKnowledgeEntry
+      tags: [knowledge]
+      summary: Delete a knowledge entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Entry deleted
+
+  /knowledge/search:
+    post:
+      operationId: searchKnowledge
+      tags: [knowledge]
+      summary: Semantic search the knowledge base
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KnowledgeSearchRequest"
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KnowledgeSearchResponse"
+
+  # Users
+  /users:
+    get:
+      operationId: listUsers
+      tags: [users]
+      summary: List users in organization
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserListResponse"
+
+  /users/me:
+    get:
+      operationId: getCurrentUser
+      tags: [users]
+      summary: Get current user profile
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required: [status]
+
+    # --- Contacts ---
+    Contact:
+      type: object
+      properties:
+        id:
+          type: integer
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        company:
+          type: string
+        jobTitle:
+          type: string
+        channel:
+          type: string
+          enum: [whatsapp, instagram, facebook, telegram, email, sms, webchat]
+        tags:
+          type: array
+          items:
+            type: string
+        leadScore:
+          type: integer
+        status:
+          type: string
+          enum: [active, inactive, blocked]
+        avatarUrl:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, firstName, lastName, email, channel, tags, status, createdAt, updatedAt]
+
+    CreateContactRequest:
+      type: object
+      properties:
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        company:
+          type: string
+        jobTitle:
+          type: string
+        channel:
+          type: string
+          enum: [whatsapp, instagram, facebook, telegram, email, sms, webchat]
+        tags:
+          type: array
+          items:
+            type: string
+      required: [firstName, lastName, email, channel]
+
+    UpdateContactRequest:
+      type: object
+      properties:
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        company:
+          type: string
+        jobTitle:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+          enum: [active, inactive, blocked]
+
+    ContactListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Contact"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+      required: [data, total, page, limit]
+
+    # --- Leads ---
+    Lead:
+      type: object
+      properties:
+        id:
+          type: integer
+        contactId:
+          type: integer
+        contactName:
+          type: string
+        contactEmail:
+          type: string
+        source:
+          type: string
+        status:
+          type: string
+          enum: [new, qualified, unqualified, nurturing, converted, lost]
+        score:
+          type: integer
+        intent:
+          type: string
+          enum: [hot, warm, cold]
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        assignedToId:
+          type: integer
+          nullable: true
+        assignedToName:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, contactId, contactName, contactEmail, source, status, score, createdAt, updatedAt]
+
+    CreateLeadRequest:
+      type: object
+      properties:
+        contactId:
+          type: integer
+        source:
+          type: string
+        status:
+          type: string
+          enum: [new, qualified, unqualified, nurturing, converted, lost]
+        notes:
+          type: string
+        assignedToId:
+          type: integer
+      required: [contactId, source]
+
+    UpdateLeadRequest:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [new, qualified, unqualified, nurturing, converted, lost]
+        score:
+          type: integer
+        intent:
+          type: string
+          enum: [hot, warm, cold]
+        notes:
+          type: string
+        assignedToId:
+          type: integer
+
+    LeadListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Lead"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+      required: [data, total, page, limit]
+
+    # --- Deals ---
+    Deal:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        contactId:
+          type: integer
+        contactName:
+          type: string
+        pipelineId:
+          type: integer
+        pipelineName:
+          type: string
+        stage:
+          type: string
+        value:
+          type: number
+        currency:
+          type: string
+        probability:
+          type: integer
+        expectedCloseDate:
+          type: string
+          format: date-time
+          nullable: true
+        assignedToId:
+          type: integer
+          nullable: true
+        assignedToName:
+          type: string
+          nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, title, contactId, contactName, pipelineId, pipelineName, stage, value, currency, probability, tags, createdAt, updatedAt]
+
+    CreateDealRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        contactId:
+          type: integer
+        pipelineId:
+          type: integer
+        stage:
+          type: string
+        value:
+          type: number
+        currency:
+          type: string
+        probability:
+          type: integer
+        expectedCloseDate:
+          type: string
+          format: date-time
+        assignedToId:
+          type: integer
+      required: [title, contactId, pipelineId, stage, value]
+
+    UpdateDealRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        stage:
+          type: string
+        value:
+          type: number
+        probability:
+          type: integer
+        expectedCloseDate:
+          type: string
+          format: date-time
+        assignedToId:
+          type: integer
+        tags:
+          type: array
+          items:
+            type: string
+
+    DealListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Deal"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+      required: [data, total, page, limit]
+
+    # --- Pipelines ---
+    Pipeline:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        stages:
+          type: array
+          items:
+            $ref: "#/components/schemas/PipelineStage"
+        dealCount:
+          type: integer
+        totalValue:
+          type: number
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, name, stages, dealCount, totalValue, createdAt]
+
+    PipelineStage:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        order:
+          type: integer
+        color:
+          type: string
+      required: [id, name, order, color]
+
+    CreatePipelineRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        stages:
+          type: array
+          items:
+            $ref: "#/components/schemas/PipelineStage"
+      required: [name, stages]
+
+    PipelineListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Pipeline"
+        total:
+          type: integer
+      required: [data, total]
+
+    # --- Conversations ---
+    Conversation:
+      type: object
+      properties:
+        id:
+          type: integer
+        contactId:
+          type: integer
+        contactName:
+          type: string
+        contactAvatarUrl:
+          type: string
+          nullable: true
+        channel:
+          type: string
+          enum: [whatsapp, instagram, facebook, telegram, email, sms, webchat]
+        status:
+          type: string
+          enum: [open, pending, resolved, snoozed]
+        lastMessage:
+          type: string
+          nullable: true
+        lastMessageAt:
+          type: string
+          format: date-time
+          nullable: true
+        unreadCount:
+          type: integer
+        assignedToId:
+          type: integer
+          nullable: true
+        assignedToName:
+          type: string
+          nullable: true
+        aiHandled:
+          type: boolean
+        sentiment:
+          type: string
+          enum: [positive, neutral, negative]
+          nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, contactId, contactName, channel, status, unreadCount, aiHandled, tags, createdAt, updatedAt]
+
+    CreateConversationRequest:
+      type: object
+      properties:
+        contactId:
+          type: integer
+        channel:
+          type: string
+          enum: [whatsapp, instagram, facebook, telegram, email, sms, webchat]
+      required: [contactId, channel]
+
+    UpdateConversationRequest:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [open, pending, resolved, snoozed]
+        assignedToId:
+          type: integer
+        tags:
+          type: array
+          items:
+            type: string
+
+    ConversationWithMessages:
+      type: object
+      properties:
+        conversation:
+          $ref: "#/components/schemas/Conversation"
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/Message"
+      required: [conversation, messages]
+
+    ConversationListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Conversation"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+      required: [data, total, page, limit]
+
+    # --- Messages ---
+    Message:
+      type: object
+      properties:
+        id:
+          type: integer
+        conversationId:
+          type: integer
+        content:
+          type: string
+        type:
+          type: string
+          enum: [text, image, file, audio, video, template]
+        direction:
+          type: string
+          enum: [inbound, outbound]
+        senderName:
+          type: string
+        senderType:
+          type: string
+          enum: [contact, agent, ai]
+        isRead:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, conversationId, content, type, direction, senderName, senderType, isRead, createdAt]
+
+    SendMessageRequest:
+      type: object
+      properties:
+        content:
+          type: string
+        type:
+          type: string
+          enum: [text, image, file, audio, video, template]
+      required: [content, type]
+
+    AiReplyResponse:
+      type: object
+      properties:
+        suggestion:
+          type: string
+        confidence:
+          type: number
+        sentiment:
+          type: string
+          enum: [positive, neutral, negative]
+        intent:
+          type: string
+        summary:
+          type: string
+      required: [suggestion, confidence]
+
+    # --- Campaigns ---
+    Campaign:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: string
+          enum: [email, whatsapp, sms, drip, push]
+        status:
+          type: string
+          enum: [draft, scheduled, active, paused, completed]
+        subject:
+          type: string
+          nullable: true
+        content:
+          type: string
+        audienceSize:
+          type: integer
+        sentCount:
+          type: integer
+        openRate:
+          type: number
+        clickRate:
+          type: number
+        conversionRate:
+          type: number
+        scheduledAt:
+          type: string
+          format: date-time
+          nullable: true
+        sentAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, name, type, status, content, audienceSize, sentCount, openRate, clickRate, conversionRate, createdAt, updatedAt]
+
+    CreateCampaignRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+          enum: [email, whatsapp, sms, drip, push]
+        subject:
+          type: string
+        content:
+          type: string
+        scheduledAt:
+          type: string
+          format: date-time
+      required: [name, type, content]
+
+    UpdateCampaignRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        subject:
+          type: string
+        content:
+          type: string
+        status:
+          type: string
+          enum: [draft, scheduled, active, paused, completed]
+        scheduledAt:
+          type: string
+          format: date-time
+
+    CampaignListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Campaign"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+      required: [data, total, page, limit]
+
+    # --- Automations ---
+    AutomationNode:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [trigger, condition, action, delay, ai_decision]
+        label:
+          type: string
+        config:
+          type: object
+          additionalProperties: true
+        position:
+          type: object
+          properties:
+            x:
+              type: number
+            y:
+              type: number
+          required: [x, y]
+        nextNodeId:
+          type: string
+          nullable: true
+      required: [id, type, label, position]
+
+    Automation:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [active, inactive, draft]
+        triggerType:
+          type: string
+        nodes:
+          type: array
+          items:
+            $ref: "#/components/schemas/AutomationNode"
+        executionCount:
+          type: integer
+        lastExecutedAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, name, status, triggerType, nodes, executionCount, createdAt, updatedAt]
+
+    CreateAutomationRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        triggerType:
+          type: string
+        nodes:
+          type: array
+          items:
+            $ref: "#/components/schemas/AutomationNode"
+      required: [name, triggerType, nodes]
+
+    UpdateAutomationRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [active, inactive, draft]
+        triggerType:
+          type: string
+        nodes:
+          type: array
+          items:
+            $ref: "#/components/schemas/AutomationNode"
+
+    AutomationListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Automation"
+        total:
+          type: integer
+      required: [data, total]
+
+    # --- AI Agents ---
+    AiAgent:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        persona:
+          type: string
+        capabilities:
+          type: array
+          items:
+            type: string
+            enum: [answer_leads, qualify_prospects, schedule_meetings, recommend_products, detect_intent, escalate]
+        status:
+          type: string
+          enum: [active, inactive, training]
+        channels:
+          type: array
+          items:
+            type: string
+        conversationsHandled:
+          type: integer
+        successRate:
+          type: number
+        knowledgeBaseIds:
+          type: array
+          items:
+            type: integer
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, name, persona, capabilities, status, channels, conversationsHandled, successRate, knowledgeBaseIds, createdAt, updatedAt]
+
+    CreateAiAgentRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        persona:
+          type: string
+        capabilities:
+          type: array
+          items:
+            type: string
+        channels:
+          type: array
+          items:
+            type: string
+        knowledgeBaseIds:
+          type: array
+          items:
+            type: integer
+      required: [name, persona, capabilities, channels]
+
+    UpdateAiAgentRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        persona:
+          type: string
+        capabilities:
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+          enum: [active, inactive, training]
+        channels:
+          type: array
+          items:
+            type: string
+        knowledgeBaseIds:
+          type: array
+          items:
+            type: integer
+
+    AiAgentListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/AiAgent"
+        total:
+          type: integer
+      required: [data, total]
+
+    # --- Analytics ---
+    MetricCard:
+      type: object
+      properties:
+        label:
+          type: string
+        value:
+          type: number
+        change:
+          type: number
+        changePercent:
+          type: number
+        trend:
+          type: string
+          enum: [up, down, flat]
+      required: [label, value, change, changePercent, trend]
+
+    TimeSeriesPoint:
+      type: object
+      properties:
+        date:
+          type: string
+        value:
+          type: number
+        label:
+          type: string
+          nullable: true
+      required: [date, value]
+
+    DashboardAnalytics:
+      type: object
+      properties:
+        period:
+          type: string
+        metrics:
+          type: object
+          properties:
+            totalContacts:
+              $ref: "#/components/schemas/MetricCard"
+            totalLeads:
+              $ref: "#/components/schemas/MetricCard"
+            totalDeals:
+              $ref: "#/components/schemas/MetricCard"
+            totalRevenue:
+              $ref: "#/components/schemas/MetricCard"
+            conversionRate:
+              $ref: "#/components/schemas/MetricCard"
+            avgResponseTime:
+              $ref: "#/components/schemas/MetricCard"
+            aiHandledRate:
+              $ref: "#/components/schemas/MetricCard"
+            campaignRoi:
+              $ref: "#/components/schemas/MetricCard"
+          required: [totalContacts, totalLeads, totalDeals, totalRevenue, conversionRate, avgResponseTime, aiHandledRate, campaignRoi]
+        revenueTimeSeries:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimeSeriesPoint"
+        leadsTimeSeries:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimeSeriesPoint"
+        channelBreakdown:
+          type: array
+          items:
+            type: object
+            properties:
+              channel:
+                type: string
+              count:
+                type: integer
+              percentage:
+                type: number
+            required: [channel, count, percentage]
+        topAgents:
+          type: array
+          items:
+            type: object
+            properties:
+              agentId:
+                type: integer
+              agentName:
+                type: string
+              conversationsHandled:
+                type: integer
+              avgResponseTime:
+                type: number
+              satisfactionScore:
+                type: number
+            required: [agentId, agentName, conversationsHandled, avgResponseTime, satisfactionScore]
+      required: [period, metrics, revenueTimeSeries, leadsTimeSeries, channelBreakdown, topAgents]
+
+    PipelineAnalytics:
+      type: object
+      properties:
+        pipelineId:
+          type: integer
+        stages:
+          type: array
+          items:
+            type: object
+            properties:
+              stage:
+                type: string
+              dealCount:
+                type: integer
+              totalValue:
+                type: number
+              conversionRate:
+                type: number
+              avgTimeInStage:
+                type: number
+            required: [stage, dealCount, totalValue, conversionRate, avgTimeInStage]
+        predictedRevenue:
+          type: number
+        wonDeals:
+          type: integer
+        lostDeals:
+          type: integer
+        winRate:
+          type: number
+      required: [pipelineId, stages, predictedRevenue, wonDeals, lostDeals, winRate]
+
+    ConversationAnalytics:
+      type: object
+      properties:
+        totalConversations:
+          type: integer
+        resolvedConversations:
+          type: integer
+        avgResolutionTime:
+          type: number
+        customerSatisfaction:
+          type: number
+        aiHandledPercentage:
+          type: number
+        sentimentBreakdown:
+          type: object
+          properties:
+            positive:
+              type: number
+            neutral:
+              type: number
+            negative:
+              type: number
+          required: [positive, neutral, negative]
+        channelDistribution:
+          type: array
+          items:
+            type: object
+            properties:
+              channel:
+                type: string
+              count:
+                type: integer
+            required: [channel, count]
+        volumeTimeSeries:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimeSeriesPoint"
+      required: [totalConversations, resolvedConversations, avgResolutionTime, customerSatisfaction, aiHandledPercentage, sentimentBreakdown, channelDistribution, volumeTimeSeries]
+
+    # --- Knowledge Base ---
+    KnowledgeEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content:
+          type: string
+        category:
+          type: string
+          enum: [faq, product, policy, script, document]
+        tags:
+          type: array
+          items:
+            type: string
+        usageCount:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, title, content, category, tags, usageCount, createdAt, updatedAt]
+
+    CreateKnowledgeRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        category:
+          type: string
+          enum: [faq, product, policy, script, document]
+        tags:
+          type: array
+          items:
+            type: string
+      required: [title, content, category]
+
+    KnowledgeSearchRequest:
+      type: object
+      properties:
+        query:
+          type: string
+        limit:
+          type: integer
+          default: 5
+      required: [query]
+
+    KnowledgeSearchResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            type: object
+            properties:
+              entry:
+                $ref: "#/components/schemas/KnowledgeEntry"
+              score:
+                type: number
+              excerpt:
+                type: string
+            required: [entry, score, excerpt]
+      required: [results]
+
+    KnowledgeListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/KnowledgeEntry"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+      required: [data, total, page, limit]
+
+    # --- Users ---
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [admin, manager, agent, readonly]
+        avatarUrl:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [active, inactive, away]
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, name, email, role, status, createdAt]
+
+    UserListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/User"
+        total:
+          type: integer
+      required: [data, total]

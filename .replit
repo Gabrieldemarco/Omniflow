@@ -1,0 +1,39 @@
+modules = ["nodejs-24", "postgresql-16"]
+
+[[artifacts]]
+id = "artifacts/api-server"
+
+[[artifacts]]
+id = "artifacts/mockup-sandbox"
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+run = ["node", "artifacts/api-server/dist/index.cjs"]
+build = ["bash", "scripts/build.sh"]
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+integrations = ["stripe:1.0.0"]
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[nix]
+channel = "stable-25_05"
+packages = ["tree"]
+
+[userenv]
+
+[userenv.shared]
+STRIPE_PUBLISHABLE_KEY = "pk_test_51TAHUUDe2M8GeJ9SEORD0WyqLKCGKPFqhJJeGprxCFMUXUjVdmWKzi9IujQZ6Z1jf0dKuXvroA5BSfu2SK6RuTZ100ltyTBCCS"
+STRIPE_SECRET_KEY = "sk_test_51TAHUUDe2M8GeJ9Sv2IPakdD3u3AiajMzCiGO4AYJaXZjnhDVJUi5NSvGp6zWKTtiWY3B7VvITadXdyo3bIbSBcc00tAmWWseT"

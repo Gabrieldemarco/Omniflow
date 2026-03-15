@@ -1,0 +1,183 @@
+You are an elite software architect, AI engineer, and SaaS product designer.
+
+Design and generate a complete next-generation CRM automation platform that is 10x more powerful than Kommo.
+
+The platform must combine:
+
+* conversational CRM
+* AI automation
+* intelligent agents
+* sales pipeline management
+* omnichannel messaging
+* marketing automation
+* predictive analytics
+
+The system should be designed as a scalable SaaS platform used by thousands of companies.
+
+PLATFORM NAME
+Create a modern SaaS platform called "OmniFlow AI".
+
+CORE MODULES
+
+1. Unified Omnichannel Inbox
+
+* WhatsApp Business API
+* Instagram
+* Facebook Messenger
+* Telegram
+* Email
+* Website live chat
+* SMS
+
+All conversations must be centralized in a single real-time inbox.
+
+2. AI Sales Agents
+   Create AI agents capable of:
+
+* answering leads automatically
+* qualifying prospects
+* scheduling meetings
+* recommending products
+* detecting purchase intent
+* escalating to human agents
+
+3. Visual Automation Builder
+   Build a drag-and-drop automation system with:
+
+* triggers
+* conditions
+* actions
+* time delays
+* AI decision nodes
+
+Example automation:
+New lead → AI qualification → send offer → schedule meeting.
+
+4. AI Conversation Intelligence
+   Implement AI features:
+
+* automatic lead qualification
+* sentiment detection
+* conversation summaries
+* suggested responses
+* intent detection
+* automatic tagging
+
+5. Sales Pipeline System
+   Implement a Kanban-style pipeline:
+
+* customizable stages
+* drag-and-drop deals
+* lead scoring
+* deal forecasting
+
+6. Marketing Automation
+   Include tools for:
+
+* email campaigns
+* WhatsApp campaigns
+* lead nurturing
+* drip sequences
+* behavioral triggers
+
+7. Advanced Analytics
+   Build a dashboard showing:
+
+* conversion rates
+* campaign ROI
+* agent productivity
+* funnel drop-off points
+* predictive revenue
+
+8. AI Knowledge System
+   Create a system where the AI learns from:
+
+* company documents
+* product catalogs
+* FAQs
+* past conversations
+
+Use vector databases for semantic search.
+
+TECH STACK
+
+Frontend
+Next.js
+React
+TypeScript
+TailwindCSS
+Realtime updates with WebSockets
+
+Backend
+Node.js
+NestJS framework
+GraphQL + REST APIs
+
+AI Layer
+OpenAI-style LLM integration
+LangChain style orchestration
+Vector database (Pinecone or Weaviate)
+
+Database
+PostgreSQL
+Redis
+
+Infrastructure
+Docker
+Kubernetes
+CI/CD pipeline
+API Gateway
+
+ARCHITECTURE
+
+Use a modular microservices architecture with services for:
+
+* messaging service
+* automation engine
+* AI engine
+* analytics service
+* campaign service
+* authentication service
+
+SECURITY
+
+Implement:
+
+* OAuth2 authentication
+* role-based permissions
+* encrypted messaging storage
+* audit logging
+
+DATABASE MODELS
+
+Create schemas for:
+
+Users
+Organizations
+Contacts
+Leads
+Deals
+Pipelines
+Messages
+Channels
+Campaigns
+Automations
+Triggers
+Actions
+AI_Agents
+KnowledgeBase
+
+OUTPUT
+
+Generate:
+
+* full project architecture
+* folder structure
+* database schema
+* backend code
+* frontend UI
+* API documentation
+* deployment instructions
+* Docker setup
+
+The final result should be a modern AI-powered CRM SaaS platform capable of replacing Kommo, HubSpot, and other automation CRMs.

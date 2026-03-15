@@ -1,0 +1,14 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "FTjtC8LuvAUzYeOu4R8oB"
+uri = "file://docs/manual-omniflow-ai.md"
+type = "text"
+title = "Manual de Usuario — OmniFlow AI"
+
+[[outputs]]
+id = "dwMyo2jhxmcw8WrTyLmvj"
+uri = "file://OmniFlow-AI-Manual.md"
+type = "text"
+title = "OmniFlow AI — Manual de Usuario Completo"
